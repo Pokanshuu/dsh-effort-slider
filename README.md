@@ -4,8 +4,17 @@ A Codex-style reasoning-effort slider inside the DeepSeek Harness composer model
 
 The shipped model menu lists reasoning levels; this plugin replaces that list with a slider that lives directly in the menu: the current level name sits on top, the model entry below it, and the track underneath. Drag to preview a level, release to apply it once — never mid-drag. The top level turns purple, with a light band sweeping the bar and soft sparks flowing behind the knob.
 
-![Model menu](assets/preview-1.png)
-![Top level](assets/preview-2.png)
+| Off | Low |
+| --- | --- |
+| ![Off](assets/state-off.png) | ![Low](assets/state-low.png) |
+
+| High | Max |
+| --- | --- |
+| ![High](assets/state-high.png) | ![Max](assets/state-max.png) |
+
+The top level, closer up:
+
+![Max particles](assets/preview-2.png)
 
 ## What it changes
 
