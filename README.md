@@ -73,3 +73,18 @@ extension points:
 The directory is linked into the profile, so editing `client.js` hot-reloads the
 menu. `docs/DETAIL.md` documents the layout numbers and the reasoning behind the
 slot choice.
+
+## Optional: `apply-codex-ui-patches.ps1`
+
+Not part of this plugin's behaviour. The script patches an installed
+`@michengai/dsh-codex-ui` for two unrelated cosmetic bugs (inline-completion keycap
+font/padding, and a composer card whose background was ~64% opaque with three stacked
+outlines). It is idempotent, writes a `.bak` next to the file, and prints what it
+changed. Run it again after updating or reinstalling codex-ui:
+
+```powershell
+pwsh -NoProfile -File ./apply-codex-ui-patches.ps1
+```
+
+Both fixes were also reported upstream; once codex-ui ships them the script has
+nothing to do.

@@ -54,3 +54,13 @@ dsh plugin add github:Pokanshuu/dsh-effort-slider
 - 样式通过 `ctx.effect` 一次性注入，没有 CSS Module。
 
 插件目录被链接进 profile，改 `client.js` 会热更新菜单。`docs/DETAIL.md` 记录了布局数值与选择该 slot 的理由。
+
+## 可选：`apply-codex-ui-patches.ps1`
+
+不属于本插件的功能。这个脚本给已安装的 `@michengai/dsh-codex-ui` 打两个与本插件无关的外观补丁（行内补全的 Tab 键帽字体与内边距、输入栏底色 64% 且三圈描边叠成粗线）。幂等、会在同目录留一份 `.bak`、并打印改了哪些项。codex-ui 升级或重装后再跑一次即可：
+
+```powershell
+pwsh -NoProfile -File ./apply-codex-ui-patches.ps1
+```
+
+两处都已反馈给上游；等 codex-ui 自己修好，这个脚本就是空操作。
