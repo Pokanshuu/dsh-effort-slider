@@ -4,8 +4,17 @@
 
 原来的菜单里，推理等级是一行列表；这个插件把它换成了直接长在菜单里的滑块：上面是当前档位名，下面是模型入口，再下面是滑道。拖动只预览，松手才提交一次；拉满时整条转紫，带一道扫光，圆钮背后有柔和粒子在滑道内向后流动、到末端渐隐。
 
-![模型菜单](assets/preview-1.png)
-![最高档](assets/preview-2.png)
+| 关闭 | Low |
+| --- | --- |
+| ![关闭](assets/state-off.png) | ![Low](assets/state-low.png) |
+
+| High | Max |
+| --- | --- |
+| ![High](assets/state-high.png) | ![Max](assets/state-max.png) |
+
+最高档近看一下流动粒子：
+
+![最高档粒子](assets/preview-2.png)
 
 ## 它做了什么
 
