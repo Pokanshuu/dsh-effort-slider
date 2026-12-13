@@ -1,6 +1,9 @@
 {
   "screenshots": [
-    "assets/preview-1.png",
+    "assets/state-off.png",
+    "assets/state-low.png",
+    "assets/state-high.png",
+    "assets/state-max.png",
     "assets/preview-2.png"
   ]
 }
