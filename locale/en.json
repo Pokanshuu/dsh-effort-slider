@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Effort slider",
+    "description": "A Codex-style reasoning-effort slider in the composer model menu: the level name follows the drag, the choice applies once on release, and the top level turns purple with a sweeping sheen and a particle stream.",
+    "detail": "docs/DETAIL.md"
+  }
+}
