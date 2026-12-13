@@ -102,9 +102,11 @@ window.__ModuleLoader__.load({
 }
 .dsh-es-model {
   display: flex;
-  align-items: center;
+  /* Baseline, not center: the chevron is a text glyph, so it shares the name's baseline
+     instead of floating in the middle of the 18px line box. */
+  align-items: baseline;
   justify-content: center;
-  gap: 1px;
+  gap: 3px;
   max-width: 100%;
   color: var(--dsw-alias-label-tertiary);
   font-size: 12px;
@@ -117,7 +119,7 @@ window.__ModuleLoader__.load({
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.dsh-es-chevron { flex: none; opacity: 0.7; }
+.dsh-es-chevron { flex: none; opacity: 0.75; line-height: inherit; }
 
 .dsh-es-track {
   position: relative;
@@ -158,9 +160,19 @@ window.__ModuleLoader__.load({
   border-radius: 999px !important;
   clip-path: inset(0 round 999px);
   background: linear-gradient(90deg, #2f7bff, #63a9ff);
-  transition: background 220ms ease;
 }
-.dsh-es-track[data-max] .dsh-es-fill { background: linear-gradient(90deg, #7c3aed, #c026d3); }
+/* Two stacked gradients cross-fade: a gradient background is not animatable, so the
+   purple top-stop rides on a pseudo-element whose opacity eases in instead of snapping. */
+.dsh-es-fill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #7c3aed, #c026d3);
+  opacity: 0;
+  transition: opacity 320ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.dsh-es-track[data-max] .dsh-es-fill::before { opacity: 1; }
 /* Top stop: a light band keeps sweeping the whole bar, so the "max" state reads as
    one continuous stream rather than a few sparks around the knob. */
 .dsh-es-track[data-max] .dsh-es-fill::after {
@@ -211,6 +223,21 @@ window.__ModuleLoader__.load({
   font-family: inherit !important;
   font-weight: 400 !important;
   letter-spacing: 0 !important;
+}
+/* 输入栏材质兜底：codex-ui 的墨玻璃把底色再乘一层磨砂系数，实际比标称更透；粗线则是
+   宿主描边 + 玻璃层 rim + 顶部 1px 高光三条叠出来的。这里固定 90% 底色，清掉三圈描边，
+   只留一条 0.5px/8% 的极淡轮廓和一层软投影。 */
+[data-composer-card] {
+  border-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+[data-composer-card] > [data-dcu-glass-composer-surface] {
+  background: color-mix(in srgb, var(--dsw-alias-bg-layer-1) 90%, transparent) !important;
+  border: 0 !important;
+  outline: none !important;
+  border-radius: inherit !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(255, 255, 255, 0.08) !important;
 }
 .dsh-es-sparks {
   position: absolute;
@@ -566,12 +593,7 @@ window.__ModuleLoader__.load({
           h('span', { className: 'dsh-es-title', 'data-max': atMax ? '' : undefined }, shownLevel === undefined ? '' : shownLevel.label),
           h('span', { className: 'dsh-es-model' },
             h('span', { className: 'dsh-es-model-name' }, entry.model.name),
-            h('svg', {
-              className: 'dsh-es-chevron', viewBox: '0 0 16 16', width: 10, height: 10, 'aria-hidden': 'true',
-            }, h('path', {
-              d: 'M6 4l4 4-4 4', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6,
-              strokeLinecap: 'round', strokeLinejoin: 'round',
-            })),
+            h('span', { className: 'dsh-es-chevron', 'aria-hidden': 'true' }, '›'),
           ),
         ),
         h('div', {
