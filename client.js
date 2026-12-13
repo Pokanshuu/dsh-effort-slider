@@ -216,29 +216,8 @@ window.__ModuleLoader__.load({
 .dsh-es-track[data-max] .dsh-es-thumb {
   filter: drop-shadow(0 0 3px rgba(192, 38, 211, 0.55)) drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
 }
-/* codex-ui 的行内补全提示：它的 <kbd> 没覆盖 UA 的等宽字体，整行右侧内边距也是 0，
-   于是 Tab 键帽贴着卡片边缘、字形还跟正文不一致。这里兜一层，插件升级后不会退回。 */
-[data-composer-prediction] { padding-right: 6px !important; }
-[data-composer-prediction] > kbd {
-  font-family: inherit !important;
-  font-weight: 400 !important;
-  letter-spacing: 0 !important;
-}
-/* 输入栏材质兜底：codex-ui 的墨玻璃把底色再乘一层磨砂系数，实际比标称更透；粗线则是
-   宿主描边 + 玻璃层 rim + 顶部 1px 高光三条叠出来的。这里固定 90% 底色，清掉三圈描边，
-   只留一条 0.5px/8% 的极淡轮廓和一层软投影。 */
-[data-composer-card] {
-  border-color: transparent !important;
-  box-shadow: none !important;
-  outline: none !important;
-}
-[data-composer-card] > [data-dcu-glass-composer-surface] {
-  background: color-mix(in srgb, var(--dsw-alias-bg-layer-1) 90%, transparent) !important;
-  border: 0 !important;
-  outline: none !important;
-  border-radius: inherit !important;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(255, 255, 255, 0.08) !important;
-}
+/* 只负责推理等级滑块本身；codex-ui 的输入栏材质、补全提示键帽等属于那个插件的样式，
+   不再从本插件改写，避免两个插件的样式互相纠缠。 */
 .dsh-es-sparks {
   position: absolute;
   inset: 0;
