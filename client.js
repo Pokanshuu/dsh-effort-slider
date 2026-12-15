@@ -173,6 +173,12 @@ window.__ModuleLoader__.load({
   transition: opacity 320ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 .dsh-es-track[data-max] .dsh-es-fill::before { opacity: 1; }
+/* At the first stop the blue pill peeks out behind the knob as two crescent slivers.
+   The fill has nothing left to show there, so fade it out entirely. */
+.dsh-es-track[data-off] .dsh-es-fill {
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
 /* Top stop: a light band keeps sweeping the whole bar, so the "max" state reads as
    one continuous stream rather than a few sparks around the knob. */
 .dsh-es-track[data-max] .dsh-es-fill::after {
@@ -351,6 +357,7 @@ window.__ModuleLoader__.load({
       const focusedRef = React.useRef(false)
 
       const atMax = count > 1 && index === count - 1
+      const atMin = count > 1 && index === 0
       const shownLevel = levels[Math.max(0, Math.min(index, count - 1))]
 
       /** Move the fill and the thumb to the current damped position. */
@@ -587,6 +594,7 @@ window.__ModuleLoader__.load({
           'aria-valuetext': shownLevel === undefined ? '' : shownLevel.label,
           'aria-disabled': busy ? 'true' : undefined,
           'data-max': atMax ? '' : undefined,
+          'data-off': atMin ? '' : undefined,
           'data-pressed': pressed ? '' : undefined,
           'data-busy': busy ? '' : undefined,
           onPointerDown,
